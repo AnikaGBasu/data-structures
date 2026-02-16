@@ -1,0 +1,208 @@
+//Name: Anika Basu
+//Date: September 16th, 2025 
+public class ListNode
+{
+	private value;
+	private next;
+	public ListNode(initValue, initNext)
+	{
+		value = initValue; next = initNext;
+	}
+	public getValue() { return value; }
+	public getNext() { return next; }
+	public setValue(theNewValue) { value = theNewValue; }
+	public setNext(theNewNext) { next = theNewNext; }
+}
+
+public class ListUtil 
+{
+	public String author()
+	{
+		return "Anika Basu 9/15/25";
+	}
+  	public int size(ListNode list)
+	{
+		if(list==null)
+		{
+			return 0;
+        }
+		return 1+this.size(list.getNext());
+    }
+    
+  	public get(ListNode list, int index)
+	{
+		if(list==null)
+		{
+			return null;
+		}
+		if (index == 0)
+		{
+			return list.getValue();
+		}
+		return this.get(list.getNext(), index-1);
+	}
+    	
+	public String show(ListNode list)
+	{
+        if (list == null)
+		{
+            		return "";
+        }
+		return list.getValue() + " " + this.show(list.getNext());
+    }
+    
+	// @summary Creates a new list containing 'count' nodes, 
+	//          each holding the same 'value'.
+	// @param   count number of nodes to create (non-negative)
+	// @param   value element to store in each node
+	// @return  The head of the newly created list (or null if count <= 0)
+	// @usage   list = new ListUtil().makeList(3, "Hi");
+ 	public ListNode makeList(int count, Object value)
+	{
+        if (count <= 0)
+		{
+            return null;
+        }
+        
+        return new ListNode(value, this.makeList(count-1, value));
+    }
+        
+    // @summary Appends 'value' to the END of the list (creates at most one new node).
+	// @param   list  head of the list (may be null)
+	// @param   value element to append
+	// @return  The (possibly new) head of the list after the append
+	// @note    You must assign the return value back to your variable.
+	// @usage   list = new ListUtil().add(list, 12);
+   	public ListNode add(ListNode list, Object value)
+	{
+        if (list == null)
+		{
+			ListNode newNode = new ListNode(value, null);
+			newNode.setValue(value);
+			return newNode;
+        }
+        
+       	ans = this.add(list.getNext(), value);
+		list.setNext(ans);
+		return list;
+    }
+
+	// @summary Removes ALL nodes whose value .equals(value); does not create new nodes.
+	// @param   list  head of the list (may be null)
+	// @param   value element to remove (matches via .equals)
+	// @return  The (possibly new) head of the list after removals (may be null)
+	// @note    You must assign the return value back to your variable,
+	//          especially if the head node is removed.
+	// @usage   list = new ListUtil().remove(list, 7);
+
+	public ListNode remove(ListNode list, Object value)
+	{
+        if (list == null)
+		{
+            return null;
+        }
+
+      	if (list.getValue().equals(value))
+		{
+			r = this.remove(list.getNext(), value);
+			return r;
+		}
+
+		r = this.remove(list.getNext(), value);
+		list.setNext(r);
+		return list;
+    }
+
+	// Removes all occurrences of 'value' from the list.
+	// You must assign the result back to the list, otherwise
+	// the changes may be lost (especially if the head node is removed).
+	
+	// @usage list = new ListUtil().remove(list, 7);
+
+	public ListNode removeAssign(ListNode list, Object value) {
+		if (list == null)
+		{
+			return null;
+		}
+
+		if (list.getValue().equals(value)) 
+		{
+			return removeAssign(list.getNext(), value);
+		}
+
+		list.setNext(removeAssign(list.getNext(), value));
+		return list;
+	}
+
+
+	// @summary Reverses the list IN-PLACE by relinking nodes; creates no new nodes.
+	// @param   list head of the list (may be null)
+	// @return  The new head of the reversed list
+	// @usage   list = new ListUtil().reverse(list);
+    public ListNode reverse(ListNode list)
+    {
+        if (list == null || list.getNext() == null)
+        {
+            return list;
+        }
+
+        ListNode newHead = this.reverse(list.getNext());
+
+        list.getNext().setNext(list);
+        list.setNext(null);
+
+        return newHead;
+    }
+}
+
+//Name: Anika Basu
+//Date: September 16th, 2025 
+public class Memorizer
+{
+	private seenList;
+
+	public Memorizer()
+	{
+		seenList = null;
+	}
+
+	public seen(value)
+	{
+		if (this.contains(seenList, value))
+		{
+			return true;
+		}
+		else
+		{
+			seenList = new ListNode(value, seenList); 
+			return false;
+		}
+	}
+
+	private boolean contains(ListNode list, int target)
+	{
+		if (list == null)
+			return false;
+		if (list.getValue() == target)
+			return true;
+		return this.contains(list.getNext(), target);
+	}
+}
+
+
+//
+//       Exercise: It Takes All Types
+//       (Methods → Param → Return)
+//       • size           : List                → Number
+//       • get            : List, Number        → Any
+//       • makeList       : Number, Any         → List
+//       • add            : List, Any           → List
+//       • remove         : List, Any           → List
+//       • reverse        : List                → List
+//       ------------------------- */
+
+// If you call lu.add(listNo, 11); without saving the result, listNo stays null 
+// because the new node is created but not assigned. 
+// If you do listYes = lu.add(listYes, 12); then listYes points to the new node, 
+// so you actually have a list.
+

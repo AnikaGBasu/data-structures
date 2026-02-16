@@ -1,0 +1,145 @@
+Documentation for:
+* heapify
+* buildHeap
+* remove
+* insert
+* (optional) swap helper
+* heapSort design
+
+edit;  we will use minheap asused for riority q
+
+1. heapify design
+/**
+ * Restores the heap property for the subtree rooted at the given index.
+ *
+ * @param heap      an array of Comparable objects representing a complete binary tree
+ * @param index     the root of the subtree that needs to be heapified
+ * @param heapSize  the number of valid elements in the heap (1…heapSize)
+ */
+public static void heapify(Comparable[] heap, int index, int heapSize)
+
+Documentation
+The heapify method restores the max-heap property to the subtree whose root is located at 
+index. Although the overall array represents a complete binary tree, a violation of the 
+heap property may exist within this one subtree. The purpose of heapify is to “push down” 
+the value at index until it reaches a position where both of its children are less than or
+equal to it, thereby reestablishing the correct ordering.
+
+To accomplish this, the method compares the value at index with the values stored in its 
+left and right children. If one of the children is larger than the value at the parent,
+the algorithm swaps the parent with the larger child. After this swap, the potential 
+violation moves downward into the child’s subtree. The algorithm then continues by 
+repeating the same comparison and possible swap at the new position of the value. 
+This iterative “trickling down” continues until the current node is larger than both 
+of its children or until it reaches a leaf. Only downward movement is needed because 
+the only possible violation originates at the top of the subtree.
+
+The runtime of this algorithm is O(log n), because at worst the element moves from the 
+root of the subtree to the bottom of the tree, and the height of a complete binary tree 
+is logarithmic in the number of elements.
+
+
+1.5. swap helper
+/**
+ * Swaps the two elements stored at positions i and j in the heap array.
+ *
+ * @param heap the array in which the two values will be exchanged
+ * @param i    the index of the first value
+ * @param j    the index of the second value
+ */
+private static void swap(Comparable[] heap, int i, int j)
+
+Documentation
+Because the heap operations require repeatedly exchanging two elements, a small swap 
+helper improves readability and correctness. This method simply switches the objects 
+stored at two specified indices. Its runtime is O(1), since it performs only a constant 
+amount of work.
+
+
+2. buildHeap Design
+/**
+ * Converts an arbitrary complete binary tree stored in an array
+ * into a valid max heap.
+ *
+ * @param heap     an array representing a complete binary tree
+ * @param heapSize the number of valid elements in the tree
+ */
+public static void buildHeap(Comparable[] heap, int heapSize)
+
+Documentation
+The buildHeap method transforms an arbitrary complete binary tree into a valid max heap. 
+The algorithm proceeds by iterating backward from heapSize  down to index 1. At each index, 
+it calls heapify to ensure the subtree rooted at that node satisfies the heap property. 
+Because deeper nodes are processed first, by the time the algorithm reaches the root, 
+every subtree beneath it has already become a valid heap. 
+Because each individual heapify call runs in O(log n), the overall runtime of buildHeap 
+is O(nlogn).
+
+
+3. remove (delete-max) Design
+/**
+ * Removes and returns the maximum element (the root)
+ * from the heap while preserving the heap structure.
+ *
+ * @param heap     the array representing the heap
+ * @param heapSize the current number of valid elements
+ * @return the value that was originally stored at the root
+ */
+public static Comparable remove(Comparable[] heap, int heapSize)
+
+Documentation
+The remove method deletes the root of the max heap, which is also the maximum value in the 
+structure. To preserve the complete-tree shape, the method moves the final element in the 
+heap (located at index heapSize) into the root position and sets the last index to null. 
+Because this replacement element may violate the heap property, the algorithm restores 
+the proper ordering by calling heapify on the root. This pushes the value down to its 
+correct position within the tree.
+
+The method then returns the original root value. The runtime is dominated by the single 
+call to heapify, which runs in O(log n).
+
+
+4. insert Design
+/**
+ * Inserts a new item into the heap while maintaining
+ * the complete tree structure and heap property.
+ *
+ * @param heap     the array representing the heap
+ * @param item     the value to be inserted
+ * @param heapSize the number of valid elements before insertion
+ * @return the heap array after insertion (same array, expanded)
+ */
+public static Comparable[] insert(Comparable[] heap, Comparable item, int heapSize)
+
+Documentation
+The insert method adds a new value to the heap by placing it into the next available leaf 
+position, which is at index heapSize + 1. While this preserves the complete-tree shape, 
+the newly inserted element may violate the heap property because it is compared only with 
+its ancestors. To repair this, the algorithm performs a “bubble-up” operation.
+Starting from its inserted position, the method compares the new element with its parent. 
+If the new value is greater, the two values are swapped. This continues as long as the new 
+value remains larger than the parent and has not reached the root. Once the element reaches 
+a position where the parent is larger or equal, the heap property is restored.
+
+Because the element moves upward at most one level per swap, the maximum cost of insertion 
+is O(log n).
+
+5. heapSort Design
+/**
+ * Sorts the given array of heap data in place using the
+ * heap sort algorithm taught in class.
+ *
+ * @param heap     the array representing a valid max heap
+ * @param heapSize the number of valid elements
+ */
+public static void heapSort(Comparable[] heap, int heapSize)
+
+Documentation
+The heapSort method uses the max heap to sort the array in ascending order. The algorithm 
+repeatedly removes the maximum element from the heap and places it at the end of the array. 
+More specifically, the method swaps the root with the element at index heapSize, decreases 
+heapSize by one, and then calls heapify on the root to restore the heap property. This 
+process repeats until only a single element remains.
+Because each removal requires O(log n) time and the algorithm performs n such removals, 
+the overall runtime is O(n log n). The algorithm is performed entirely in place and 
+requires no additional arrays beyond a constant amount of extra space.

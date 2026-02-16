@@ -1,0 +1,259 @@
+// A calculator class that computes basic mathematic functions. 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Calculator
+{
+    // Adds two numbers. return: sum
+    public int add(int a, int b)
+    {
+        return a + b;
+    }
+
+    // Subtracts b from a. return: difference
+    public int subtract(int a, int b)
+    {
+        return a - b;
+    }
+
+    // Multiplies two numbers. return: product
+    public int multiply(int a, int b)
+    {
+        return a * b;
+    }
+
+    // Squares n. return: n*n
+    public int square(int n)
+    {
+        return n * n;
+    }
+
+    // True if n is odd.
+    public boolean isOdd(int n)
+    {
+        return n % 2 != 0;
+    }
+
+    // Larger of a and b.
+    public int max(int a, int b)
+    {
+        if (a > b)
+        {
+            return a;
+        }
+        else
+        {
+            return b;
+        }
+    }
+
+
+    // Absolute value of n.
+    public int abs(int n)
+    {
+        if (n < 0)
+        {
+            return -n;
+        }
+        else
+        {
+            return n;
+        }
+    }
+}
+
+// A box class that holds and modifies a variable 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Box
+{
+    private int value;
+
+    // Construct with initial value.
+    public Box(int v)
+    {
+        value = v;
+    }
+
+    // Get current value.
+    public int getValue()
+    {
+        return value;
+    }
+
+    // Set new value.
+    public void setValue(int v)
+    {
+        value = v;
+    }
+}
+
+// A counter that increases.  
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Counter
+{
+    private int count;
+
+    // Start at 0.
+    public Counter()
+    {
+        count = 0;
+    }
+
+    // Increment by 1.
+    public void tick()
+    {
+        count = count+1;
+    }
+
+    // Get current count.
+    public int getCount()
+    {
+        return count;
+    }
+
+    // Reset to 0.
+    public void reset()
+    {
+        count = 0;
+    }
+}
+
+// A flipper class that flips a boolean from true to false. 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Flipper
+{
+    private boolean state;
+
+    // Start at true.
+    public Flipper()
+    {
+        state = true;
+    }
+
+    // Return current state, then flip.
+    public boolean next()
+    {
+        boolean current = state;
+        state = !state;
+        return current;
+    }
+}
+
+// A class which prints the fibbonaci sequence.  
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Fibber
+{
+    private int prev1;
+    private int prev2;
+    private int index;
+
+    // Initialize sequence.
+    public Fibber()
+    {
+        prev1 = 0;
+        prev2 = 1;
+        index = 0;
+    }
+
+    // Next Fibonacci number.
+    public int next()
+    {
+        if (index == 0)
+        {
+            index=index+1;
+            return 0;
+        }
+        else if (index == 1)
+        {
+            index=index+1;
+            return 1;
+        }
+        else
+        {
+            int nextVal = prev1 + prev2;
+            prev1 = prev2;
+            prev2 = nextVal;
+            index=index+1;
+            return nextVal;
+        }
+    }
+}
+
+// A class that stores and modifies variables. 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Container
+{
+    private Object stuff;
+
+    // Store object.
+    public Container(Object s)
+    {
+        stuff = s;
+    }
+
+    // Get stored object.
+    public Object getStuff()
+    {
+        return stuff;
+    }
+
+    // Set stored object.
+    public void setStuff(Object s)
+    {
+        stuff = s;
+    }
+}
+
+// A class that swaps the contents of two variables
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Swapper
+{
+    // Swap contents of two containers.
+    public void swap(Container c1, Container c2)
+    {
+        Object temp = c1.getStuff();
+        c1.setStuff(c2.getStuff());
+        c2.setStuff(temp);
+    }
+}
+
+// A class that outputs the numbers between two given numbers. 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Enumerator 
+{
+    private int current;
+    private int high;
+
+    // Lists all integers in [low, high]
+    public Enumerator(int low, int top) 
+    {
+        current = low;
+        high = top;
+    }
+
+    // Are there more numbers?
+    public boolean hasNext() 
+    {
+        return current <= high;
+    }
+
+    // Return the next number, or null if none remain
+    public int next() 
+    {
+        if (this.hasNext()) 
+        {
+            current = current+1;
+            return current-1;   
+        } 
+        else 
+        {
+            return high;        
+        }
+    }
+}

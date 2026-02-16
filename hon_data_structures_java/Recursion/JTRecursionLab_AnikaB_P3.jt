@@ -1,0 +1,183 @@
+//Author: Anika Basu
+//Date: September 9th, 2025
+public class FancyCalc
+{
+    public pow(base, exponent)
+    {
+        // TERMINATING CASE: exponent == 0 → return 1 (stops recursion)
+        // REDUCTIVE RECURSIVE CASE: multiply by base and reduce exponent by 1
+        // FOOD FOR THOUGHT (pow): Time grows ~linearly in exponent.
+        // If 1000 takes 5s, then 2000 takes about 10s (≈ double).
+        if (exponent == 0)
+            return 1;
+        
+        //recursive case
+        else
+            return base*this.pow(base,exponent-1);
+    }
+
+    public square(x) 
+    {
+        // Not recursive; helper used by fastPow.
+        return x * x;
+    }
+
+    public fastPow(base, exponent)
+    {
+        // TERMINATING CASE: exponent == 0 → return 1
+        // REDUCTIVE RECURSIVE CASES:
+        //   (even exponent) compute fastPow(base, exponent/2) then square → reduces problem size ~half
+        //   (odd exponent) peel off one base then fastPow(base, exponent-1)
+        // FOOD FOR THOUGHT (fastPow): Time grows ~log2(exponent).
+        // If 1000 takes 5s, then 2000 takes a little over 5s (~5.5s, ~10% more).
+        if (exponent == 0)
+            return 1;
+        
+        // recursive case #1
+        if (exponent % 2 == 0)
+            return this.square(this.fastPow(base, exponent / 2));
+        
+        // recursive case
+        return base * this.fastPow(base, exponent - 1);
+    }
+
+    public isPrime(num)
+    {
+        if (num <= 1)
+        {
+            return false;
+        }
+        return this.helpPrime(num, 2);
+    }
+    
+    private helpPrime(num, divisor)
+    {
+        if (divisor*divisor>num)
+        {
+            return true;
+        }
+        if (num%divisor==0)
+        {
+            return false;
+        }
+        return this.helpPrime(num, divisor+1);
+    }
+
+    public fact(n)
+    {
+        // Wrapper for tail-recursive factorial.
+        return this.factHelp(n, 1);
+    }
+    
+    private factHelp(n, result)
+    {
+        // TERMINATING CASE: n == 0 → return accumulated result
+        // REDUCTIVE RECURSIVE CASE: multiply into result, decrease n → factHelp(n-1, result*n)
+        if (n == 0)
+            return result;
+        else
+            return this.factHelp(n-1, result*n);
+    }
+
+    public int gcd(int a, int b)
+    {
+        // TERMINATING CASE: b == 0 → return a (the gcd)
+        // REDUCTIVE RECURSIVE CASE: gcd(b, a % b) reduces the pair toward (x, 0)
+        if (b == 0) {
+            return a;
+        }
+        return this.gcd(b, a % b);
+    }
+
+    public fib(n)
+    {
+        // TERMINATING CASES: fib(0)=0, fib(1)=1
+        // REDUCTIVE RECURSIVE CASE: fib(n-1)+fib(n-2)
+        // FOOD FOR THOUGHT (fib): Time grows ~φ^n. 
+        // If n=100 takes 5s, then n=101 takes about 5 * φ ≈ 8.1s (≈1.618× longer).
+        if (n==0) {
+            return 0;
+        }
+        if (n==1) {
+            return 1;
+        }
+        else {
+            return this.fib(n-1) + this.fib(n-2);
+        }
+    }
+
+    public sqrt(num)
+    {
+        // Uses Newton's method with recursion in helper.
+        return this.sqrtHelper(num, num);
+    }
+
+    public sqrtHelper(num, guess)
+    {
+        // Using integer Newton iteration:
+        // ng = num/guess; avg = (guess+ng)/2
+        // TERMINATING CASE: when next guess would not decrease (guess == ng or guess < ng) → return guess
+        // REDUCTIVE RECURSIVE CASE: recurse with improved average guess
+        ng = num/guess;
+        if (guess == ng || guess < ng) {
+            return guess;
+        }
+        else {
+            avg = (guess+ng)/2;
+            return this.sqrtHelper(num, avg);
+        }
+    }
+
+    public sum(Enumerator e) 
+    {
+        // TERMINATING CASE: no more numbers → return 0
+        // REDUCTIVE RECURSIVE CASE: consume one value and sum the rest
+        // (Each call advances the enumerator toward completion.)
+        // NOTE: This is a structural recursion over the stream from Enumerator.
+        if (!e.hasNext()) 
+        {
+            return 0;
+        }
+        else 
+        {
+            int val = e.next();
+            return val + this.sum(e);  // recursive case
+        }
+    }
+}
+
+// A class that outputs the numbers between two given numbers. 
+// @author Anika Basu
+// @version September 3rd, 2025
+public class Enumerator 
+{
+    private int current;
+    private int high;
+
+    // Lists all integers in [low, high]
+    public Enumerator(int low, int top) 
+    {
+        current = low;
+        high = top;
+    }
+
+    // Are there more numbers?
+    public boolean hasNext() 
+    {
+        return current <= high;
+    }
+
+    // Return the next number, or null if none remain
+    public int next() 
+    {
+        if (this.hasNext()) 
+        {
+            current = current+1;
+            return current-1;   
+        } 
+        else 
+        {
+            return high;        
+        }
+    }
+}
